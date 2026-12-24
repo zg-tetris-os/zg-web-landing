@@ -69,7 +69,7 @@
       <p>Apertura dopo il collaudo. Operazioni commerciali disattivate.</p>
     </div>
     <div id="clock" role="timer" aria-label="Tempo stimato alla pubblicazione" aria-live="off">
-      <span><strong>–</strong><small>Giorni</small></span><span><strong>–</strong><small>Ore</small></span>
+      <span><strong>–</strong><small>Ore</small></span>
       <span><strong>–</strong><small>Minuti</small></span><span><strong>–</strong><small>Secondi</small></span>
     </div>
   <nav class="access-nav" aria-label="Accesso alle applicazioni">
@@ -90,7 +90,7 @@
           clock.setAttribute('role','status');
           return;
         }
-        [Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60]
+        [Math.floor(left/3600),Math.floor(left/60)%60,left%60]
           .forEach((value,i) => {parts[i].textContent=String(value).padStart(2,'0');});
         timer = setTimeout(tick,1000);
       }
